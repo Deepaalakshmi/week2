@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Machine Monitoring Dashboard</title>
+
+<style>
+:root{
+  --bg:#f4f6f9;
+  --sidebar:#0f172a;
+  --primary:#3b82f6;
+  --text:#1e293b;
+  --border:#e5e7eb;
+  --white:#ffffff;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, Arial, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* LAYOUT */
+.wrapper{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:var(--sidebar);
+  color:#fff;
+  padding:20px;
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.logo{
+  width:42px;
+  height:42px;
+  background:linear-gradient(135deg,#3b82f6,#38bdf8);
+  border-radius:8px;
+}
+
+.company{
+  font-size:16px;
+  font-weight:600;
+}
+
+.nav a{
+  display:block;
+  color:#cbd5e1;
+  text-decoration:none;
+  margin:10px 0;
+  font-size:14px;
+  padding:6px 0;
+}
+
+.nav a.active{
+  color:#fff;
+  font-weight:600;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+.header{
+  background:#fff;
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header h1{
+  font-size:18px;
+}
+
+.header span{
+  font-size:13px;
+  color:#64748b;
+}
+
+/* CONTENT */
+.content{
+  padding:20px;
+}
+
+h2{
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+h3{
+  margin:25px 0 12px;
+  font-size:16px;
+}
+
+/* FILTERS */
+input[type="radio"]{
+  display:none;
+}
+
+.filter-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.filter-buttons label{
+  padding:6px 12px;
+  background:#e5e7eb;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* ACTIVE FILTER */
+#all:checked ~ .filter-buttons label[for="all"],
+#running:checked ~ .filter-buttons label[for="running"],
+#stopped:checked ~ .filter-buttons label[for="stopped"]{
+  background:var(--primary);
+  color:#fff;
+}
+
+/* MACHINES */
+.machines{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.machine-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+}
+
+.machine-card h4{
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.badge{
+  display:inline-block;
+  padding:3px 8px;
+  font-size:12px;
+  border-radius:5px;
+  color:#fff;
+  margin:8px 0;
+}
+
+.green{background:#22c55e;}
+.red{background:#ef4444;}
+
+/* ALERTS */
+.alert-card{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:#fff5f5;
+  border:1px solid #fecaca;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+
+.icon{
+  font-size:16px;
+}
+
+.alert-text{
+  flex:1;
+  font-size:14px;
+}
+
+.time{
+  font-size:12px;
+  color:#6b7280;
+  margin-top:4px;
+}
+
+.dismiss-btn{
+  background:#ef4444;
+  color:#fff;
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width:768px){
+
+  .wrapper{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    text-align:center;
+  }
+
+  .logo-area{
+    justify-content:center;
+  }
+
+  .nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .nav a{
+    margin:0;
+  }
+
+  .header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+  }
+
+  .machines{
+    grid-template-columns:1fr;
+  }
+
+  .filter-buttons{
+    justify-content:flex-start;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-area">
+      <div class="logo"></div>
+      <div class="company">My Company</div>
+    </div>
+
+    <nav class="nav">
+      <a class="active" href="#">Dashboard</a>
+      <a href="#">Machines</a>
+      <a href="#">Alerts</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="header">
+      <h1>Machine Monitoring Dashboard</h1>
+      <span>Live System Overview</span>
+    </header>
+
+    <section class="content">
+
+      <h2>Machines Overview</h2>
+
+      <!-- FILTERS -->
+      <input type="radio" name="filter" id="all" checked>
+      <input type="radio" name="filter" id="running">
+      <input type="radio" name="filter" id="stopped">
+
+      <div class="filter-buttons">
+        <label for="all">All</label>
+        <label for="running">Running</label>
+        <label for="stopped">Stopped</label>
+      </div>
+
+      <!-- MACHINES -->
+      <div class="machines">
+
+        <div class="machine-card running">
+          <h4>Machine 1</h4>
+          <span class="badge green">Running</span>
+          <p>Temperature: 72°C</p>
+        </div>
+
+        <div class="machine-card stopped">
+          <h4>Machine 2</h4>
+          <span class="badge red">Stopped</span>
+          <p>Temperature: 40°C</p>
+        </div>
+
+        <div class="machine-card running">
+          <h4>Machine 3</h4>
+          <span class="badge green">Running</span>
+          <p>Temperature: 65°C</p>
+        </div>
+
+      </div>
+
+      <!-- ALERTS -->
+      <h3>Alerts</h3>
+
+      <div class="alert-card">
+        <span class="icon">⚠️</span>
+        <div class="alert-text">
+          Motor 1 temperature exceeded 80°C
+          <div class="time">10:32 AM</div>
+        </div>
+        <button class="dismiss-btn" onclick="this.parentElement.remove()">Dismiss</button>
+      </div>
+
+      <div class="alert-card">
+        <span class="icon">⚠️</span>
+        <div class="alert-text">
+          CNC Machine stopped unexpectedly
+          <div class="time">11:05 AM</div>
+        </div>
+        <button class="dismiss-btn" onclick="this.parentElement.remove()">Dismiss</button>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

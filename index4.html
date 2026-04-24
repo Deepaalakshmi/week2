@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Dashboard</title>
+
+<style>
+:root {
+  --bg: #f5f6fa;
+  --sidebar: #1e293b;
+  --primary: #3b82f6;
+  --text: #1f2937;
+  --white: #ffffff;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* Layout */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: var(--sidebar);
+  color: white;
+  padding: 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  background: #475569;
+  border-radius: 6px;
+  margin-right: 10px;
+}
+
+.company {
+  font-weight: bold;
+}
+
+.nav a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin: 10px 0;
+}
+
+.nav a.active {
+  color: white;
+  font-weight: bold;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Content */
+.content {
+  padding: 20px;
+}
+
+/* Filters */
+input[type="radio"] {
+  display: none;
+}
+
+.filter-buttons {
+  margin: 15px 0;
+}
+
+.filter-buttons label {
+  padding: 6px 12px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#all:checked ~ .filter-buttons label[for="all"],
+#running:checked ~ .filter-buttons label[for="running"],
+#stopped:checked ~ .filter-buttons label[for="stopped"] {
+  background: var(--primary);
+  color: white;
+}
+
+/* Machine Grid */
+.machines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+/* Card */
+.machine-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: white;
+  margin: 8px 0;
+}
+
+.green { background: #22c55e; }
+.red { background: #ef4444; }
+
+/* Filter Logic */
+#running:checked ~ .machines .stopped {
+  display: none;
+}
+
+#stopped:checked ~ .machines .running {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
+
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo"></div>
+      <div class="company">My Company</div>
+    </div>
+
+    <div class="nav">
+      <a href="#" class="active">Dashboard</a>
+      <a href="#">Machines</a>
+      <a href="#">Alerts</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <h2>Dashboard</h2>
+      <div>Profile</div>
+    </div>
+    <!-- Content -->
+    <div class="content">
+
+      <h3>Machines</h3>
+
+      <!-- Filters -->
+      <input type="radio" name="filter" id="all" checked>
+      <input type="radio" name="filter" id="running">
+      <input type="radio" name="filter" id="stopped">
+
+      <div class="filter-buttons">
+        <label for="all">All</label>
+        <label for="running">Running</label>
+        <label for="stopped">Stopped</label>
+      </div>
+
+      <!-- Machine Cards -->
+      <div class="machines">
+
+        <div class="machine-card running">
+          <h4>Machine 1</h4>
+          <span class="badge green">Running</span>
+          <p>Temperature: 72°C</p>
+        </div>
+
+        <div class="machine-card stopped">
+          <h4>Machine 2</h4>
+          <span class="badge red">Stopped</span>
+          <p>Temperature: 40°C</p>
+        </div>
+
+        <div class="machine-card running">
+          <h4>Machine 3</h4>
+          <span class="badge green">Running</span>
+          <p>Temperature: 65°C</p>
+        </div>
+
+        <div class="machine-card stopped">
+          <h4>Machine 4</h4>
+          <span class="badge red">Stopped</span>
+          <p>Temperature: 38°C</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
